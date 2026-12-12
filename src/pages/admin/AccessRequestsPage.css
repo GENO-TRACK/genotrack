@@ -1,0 +1,122 @@
+.access-requests-page {
+  display: grid;
+  gap: 20px;
+}
+
+.access-request-list {
+  display: grid;
+  gap: 14px;
+}
+
+.access-request {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.access-request-details {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.access-request-details h2 {
+  margin: 0;
+  color: #f3f6f7;
+  font-size: 1.1rem;
+}
+
+.access-request-details p,
+.access-request-details time {
+  margin: 0;
+  color: #a3adb5;
+  font-size: 0.9rem;
+}
+
+.access-verification {
+  width: fit-content;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+}
+
+.access-verification.verified {
+  color: #64e6c6;
+  background: rgba(45, 212, 191, 0.12);
+}
+
+.access-verification.unverified {
+  color: #ffd18a;
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.access-request-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(150px, 1fr)) auto;
+  align-items: end;
+  gap: 12px;
+  min-width: min(100%, 560px);
+}
+
+.access-request-controls label {
+  display: grid;
+  gap: 6px;
+  color: #a3adb5;
+  font-size: 0.8rem;
+}
+
+.access-request-controls select {
+  min-height: 40px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  color: #f3f6f7;
+  background: #10191d;
+}
+
+.access-request-controls .sm-add:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.access-message,
+.access-empty {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  color: #d7e0e4;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.access-message.error {
+  color: #ffc1c1;
+  background: rgba(239, 68, 68, 0.12);
+}
+
+.access-message.success {
+  color: #64e6c6;
+  background: rgba(45, 212, 191, 0.12);
+}
+
+@media (max-width: 900px) {
+  .access-request {
+    display: grid;
+  }
+
+  .access-request-controls {
+    min-width: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .access-request-controls .sm-add {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .access-request-controls {
+    grid-template-columns: 1fr;
+  }
+}
