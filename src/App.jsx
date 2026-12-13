@@ -73,8 +73,7 @@ import {
   verifyDemoRegistration,
 } from "./auth/demoAccounts";
 
-const DEMO_MODE =
-  import.meta.env.DEV && import.meta.env.VITE_DEMO_MODE === "true";
+const DEMO_MODE = import.meta.env.VITE_DEMO_MODE === "true";
 
 async function authenticate({ nationalId, password }) {
   if (DEMO_MODE) {

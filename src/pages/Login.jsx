@@ -6,8 +6,7 @@ import { useLanguage } from "../i18n/useLanguage";
 import { DEMO_ACCOUNTS } from "../auth/demoAccounts";
 import "./Login.css";
 
-const DEMO_MODE =
-  import.meta.env.DEV && import.meta.env.VITE_DEMO_MODE === "true";
+const DEMO_MODE = import.meta.env.VITE_DEMO_MODE === "true";
 
 export default function Login({ authenticate }) {
   const { t } = useLanguage();

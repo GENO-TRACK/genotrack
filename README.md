@@ -44,7 +44,7 @@ The backend allows `http://localhost:5173` by default. Set `FRONTEND_ORIGIN` in 
 
 ## Local frontend demo (no backend)
 
-For frontend-only testing, set `VITE_DEMO_MODE=true` in the ignored root `.env.local` file and run `npm run dev`. The sign-in page lists test accounts for each role; select one and use OTP `1234`. Sign-up is simulated locally too: verify with OTP `1234`, then sign in as the demo admin and assign the new account a role from **Access Requests**. New demo registrations are kept in the current browser tab's session storage. Demo mode is development-only, does not call the API, and does not provide real authentication. Remove the setting to use the backend again.
+For frontend-only testing, set `VITE_DEMO_MODE=true` in the ignored root `.env.local` file and run `npm run dev`. The tracked `.env.production` enables the same public demo for production builds: the sign-in page lists test accounts for each role; select one and use OTP `1234`. Sign-up is simulated locally too: verify with OTP `1234`, then sign in as the demo admin and assign the new account a role from **Access Requests**. New demo registrations are kept in the current browser tab's session storage. Demo mode does not call the API or provide real authentication. Anyone who can access a deployed demo can use every demo role, so do not put real or private data in it. Remove `VITE_DEMO_MODE=true` from `.env.production` to restore backend authentication.
 
 Currently, two official plugins are available:
 

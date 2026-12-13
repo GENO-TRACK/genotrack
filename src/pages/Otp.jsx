@@ -7,8 +7,7 @@ import { DEMO_OTP } from "../auth/demoAccounts";
 import "./Login.css";
 import "./Otp.css";
 
-const DEMO_MODE =
-  import.meta.env.DEV && import.meta.env.VITE_DEMO_MODE === "true";
+const DEMO_MODE = import.meta.env.VITE_DEMO_MODE === "true";
 
 // Change this path to your character image (put the file in public/images/)
 const OTP_CHARACTER_SRC = "/images/logo/Rating.png";
