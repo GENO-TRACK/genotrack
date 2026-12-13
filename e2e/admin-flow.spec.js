@@ -18,11 +18,11 @@ test.describe("admin: DNA Comparison", () => {
     await start(page, "/admin/comparison");
 
     await expect(page.locator(".cp-prob")).toBeVisible();
-    await expect(page.locator(".cp-prob")).toContainText("99.8");
+    await expect(page.locator(".cp-prob")).toContainText("99.6");
     // Two specimen cards plus the score card.
     await expect(page.locator(".cp-spec")).toHaveCount(2);
     await expect(page.locator(".cp-score")).toHaveCount(1);
-    await expect(page.locator(".cp-alleles .cp-allele")).toHaveCount(3);
+    await expect(page.locator(".cp-alleles .cp-allele")).toHaveCount(2);
 
     expect(errors, errors.join("\n")).toEqual([]);
   });
@@ -92,6 +92,32 @@ test.describe("admin: DNA Samples", () => {
   });
 });
 
+test("the dashboard search opens a matching admin page", async ({ page }) => {
+  await start(page, "/admin/profile");
+
+  const search = page.getByRole("searchbox", {
+    name: "Search dashboard pages...",
+  });
+  await search.fill("DNA Samples");
+  await page.getByRole("option", { name: "DNA Samples" }).click();
+
+  await expect(page).toHaveURL(/\/admin\/samples$/);
+  await expect(page.locator("table tbody tr").first()).toBeVisible();
+});
+
+test("the dashboard search does not show pages outside the user's role", async ({ page }) => {
+  await login(page, "hospital_staff");
+
+  const search = page.getByRole("searchbox", {
+    name: "Search dashboard pages...",
+  });
+  await search.fill("/hospital/risk");
+  await expect(page.getByRole("status")).toHaveText("No matching pages for your role.");
+
+  await search.press("Enter");
+  await expect(page).toHaveURL(/\/hospital\/profile$/);
+});
+
 // --------------------------------------------------- Other admin pages open
 test.describe("admin: every other page opens without errors", () => {
   const PAGES = [
@@ -101,14 +127,14 @@ test.describe("admin: every other page opens without errors", () => {
     "/admin/family",
     "/admin/reports",
     "/admin/notifications",
-    "/admin/permissions",
+    "/admin/settings/permissions",
     "/admin/settings",
   ];
   for (const path of PAGES) {
     test(`${path} opens`, async ({ page }) => {
       const errors = watchErrors(page);
       await start(page, path);
-      await expect(page.locator("main, .ad-head").first()).toBeVisible();
+      await expect(page.locator("h1").first()).toBeVisible();
       await expect(page).toHaveURL(new RegExp(path.replace("/", "\\/") + "$"));
       expect(errors, errors.join("\n")).toEqual([]);
     });

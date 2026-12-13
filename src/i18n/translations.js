@@ -37,7 +37,9 @@ const translations = {
     "nav.newIntake": "New Intake",
 
     // Top bar
-    "top.search": "Search case ID, subject or sample...",
+    "top.search": "Search dashboard pages...",
+    "top.searchResults": "Matching pages",
+    "top.searchNoResults": "No matching pages for your role.",
     "top.status": "System Nominal",
     "top.profile": "My Profile",
     "top.logout": "Secure Logout",
@@ -1582,7 +1584,9 @@ const translations = {
     "nav.newIntake": "استقبال جديد",
 
     // Top bar
-    "top.search": "ابحث برقم القضية أو الاسم أو العينة...",
+    "top.search": "ابحث في صفحات لوحة التحكم...",
+    "top.searchResults": "الصفحات المطابقة",
+    "top.searchNoResults": "لا توجد صفحات مطابقة لصلاحياتك.",
     "top.status": "النظام يعمل بشكل طبيعي",
     "top.profile": "ملفي الشخصي",
     "top.logout": "تسجيل الخروج الآمن",

@@ -216,6 +216,7 @@ export default function DashboardLayout({ role = "admin", children }) {
   const navigate = useNavigate();
   const { t, toggleLang } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
   const menuRef = useRef(null);
   const hospitalRole = getUser()?.hospitalRole;
   // Hide the items this hospital role may not open.
@@ -228,6 +229,17 @@ export default function DashboardLayout({ role = "admin", children }) {
   const settingsPath = SETTINGS_BY_ROLE[role];
   const notificationsPath = NOTIFICATIONS_BY_ROLE[role];
   const intakePath = INTAKE_BY_ROLE[role];
+  const searchItems = [
+    ...items,
+    ...(profilePath ? [{ to: profilePath, key: "top.profile" }] : []),
+    ...(intakePath ? [{ to: intakePath, key: "nav.newIntake" }] : []),
+  ];
+  const query = searchQuery.trim().toLocaleLowerCase();
+  const searchResults = query
+    ? searchItems.filter((item) =>
+        `${t(item.key)} ${item.to}`.toLocaleLowerCase().includes(query),
+      )
+    : [];
 
   // Close the profile menu on outside click or Escape
   useEffect(() => {
@@ -300,10 +312,54 @@ export default function DashboardLayout({ role = "admin", children }) {
 
       <div className="dash-main">
         <header className="dash-topbar">
-          <label className="dash-search">
-            <Icon name="search" size={18} />
-            <input type="search" placeholder={t("top.search")} />
-          </label>
+          <div className="dash-search-wrap">
+            <label className="dash-search">
+              <Icon name="search" size={18} />
+              <input
+                type="search"
+                placeholder={t("top.search")}
+                value={searchQuery}
+                aria-label={t("top.search")}
+                aria-controls="dash-search-results"
+                aria-expanded={Boolean(query)}
+                onChange={(event) => setSearchQuery(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === "Escape") setSearchQuery("");
+                  if (event.key === "Enter" && searchResults[0]) {
+                    navigate(searchResults[0].to);
+                    setSearchQuery("");
+                  }
+                }}
+              />
+            </label>
+            {query && (
+              <div
+                id="dash-search-results"
+                className="dash-search-results"
+                role="listbox"
+                aria-label={t("top.searchResults")}
+              >
+                {searchResults.length ? (
+                  searchResults.map((item) => (
+                    <button
+                      key={item.to}
+                      type="button"
+                      role="option"
+                      aria-selected="false"
+                      onClick={() => {
+                        navigate(item.to);
+                        setSearchQuery("");
+                      }}
+                    >
+                      {t(item.key)}
+                    </button>
+                  ))
+                ) : (
+                  <p role="status">{t("top.searchNoResults")}</p>
+                )}
+              </div>
+            )}
+          </div>
 
           <div className="dash-top-actions">
             <span className="dash-live">
