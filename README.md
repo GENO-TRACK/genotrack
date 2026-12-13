@@ -42,6 +42,10 @@ Alternatively, start the backend from the repository root with `npm run dev:back
 
 The backend allows `http://localhost:5173` by default. Set `FRONTEND_ORIGIN` in `Back End/.env` if the frontend uses a different origin. National IDs must contain digits only.
 
+## Local frontend demo (no backend)
+
+For frontend-only testing, set `VITE_DEMO_MODE=true` in the ignored root `.env.local` file and run `npm run dev`. The sign-in page lists test accounts for each role; select one and use OTP `1234`. Sign-up is simulated locally too: verify with OTP `1234`, then sign in as the demo admin and assign the new account a role from **Access Requests**. New demo registrations are kept in the current browser tab's session storage. Demo mode is development-only, does not call the API, and does not provide real authentication. Remove the setting to use the backend again.
+
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh

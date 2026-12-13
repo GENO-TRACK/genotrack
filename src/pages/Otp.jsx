@@ -3,8 +3,12 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import DnaHelix from "../components/DnaHelix";
 import AuthLangSwitch from "../i18n/AuthLangSwitch";
 import { useLanguage } from "../i18n/useLanguage";
+import { DEMO_OTP } from "../auth/demoAccounts";
 import "./Login.css";
 import "./Otp.css";
+
+const DEMO_MODE =
+  import.meta.env.DEV && import.meta.env.VITE_DEMO_MODE === "true";
 
 // Change this path to your character image (put the file in public/images/)
 const OTP_CHARACTER_SRC = "/images/logo/Rating.png";
@@ -237,6 +241,12 @@ export default function Otp({ onVerify, onResend }) {
             <p className="otp-timer" dir="ltr">
               {formatTime(seconds)}
             </p>
+
+            {DEMO_MODE && (
+              <p className="otp-demo-hint">
+                {t("auth.otp.demoHint", { code: DEMO_OTP })}
+              </p>
+            )}
 
             <p className="otp-resend">
               {t("auth.otp.noCode")}{" "}

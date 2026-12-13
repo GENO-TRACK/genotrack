@@ -3,7 +3,11 @@ import { Link, useNavigate } from "react-router-dom";
 import DnaHelix from "../components/DnaHelix";
 import AuthLangSwitch from "../i18n/AuthLangSwitch";
 import { useLanguage } from "../i18n/useLanguage";
+import { DEMO_ACCOUNTS } from "../auth/demoAccounts";
 import "./Login.css";
+
+const DEMO_MODE =
+  import.meta.env.DEV && import.meta.env.VITE_DEMO_MODE === "true";
 
 export default function Login({ authenticate }) {
   const { t } = useLanguage();
@@ -188,6 +192,32 @@ export default function Login({ authenticate }) {
           </form>
 
           <p className="access-notice">{t("auth.login.notice")}</p>
+
+          {DEMO_MODE && (
+            <details className="demo-accounts">
+              <summary>{t("auth.login.demoTitle")}</summary>
+              <p>{t("auth.login.demoHint")}</p>
+              <div className="demo-account-list">
+                {DEMO_ACCOUNTS.map((account) => (
+                  <button
+                    key={account.id}
+                    type="button"
+                    onClick={() => {
+                      setNationalId(account.nationalId);
+                      setFactoryNumber(account.password);
+                      setError("");
+                    }}
+                  >
+                    <strong>{account.fullName}</strong>
+                    <span>
+                      {t(`auth.login.demoRole.${account.demoRole}`)}
+                    </span>
+                  </button>
+                ))}
+              </div>
+              <p className="demo-otp-hint">{t("auth.login.demoOtp")}</p>
+            </details>
+          )}
 
           <p className="auth-switch">
             {t("auth.login.noAccount")}{" "}

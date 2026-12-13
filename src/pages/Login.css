@@ -229,6 +229,70 @@ body {
     margin-bottom: 36px;
 }
 
+.demo-accounts {
+    margin-top: 20px;
+    padding: 14px;
+    border: 1px solid rgba(45, 212, 191, 0.3);
+    border-radius: 10px;
+    background: rgba(5, 8, 10, 0.35);
+}
+
+.demo-accounts summary {
+    color: #2dd4bf;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.demo-accounts > p {
+    margin: 10px 0;
+    color: #a3adb5;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.demo-account-list {
+    display: grid;
+    gap: 7px;
+}
+
+.demo-account-list button {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 7px;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+    font: inherit;
+    font-size: 11px;
+    text-align: start;
+}
+
+.demo-account-list button:hover,
+.demo-account-list button:focus-visible {
+    border-color: #2dd4bf;
+    outline: none;
+}
+
+.demo-account-list button span {
+    color: #2dd4bf;
+}
+
+.demo-accounts .demo-otp-hint {
+    margin-bottom: 0;
+    color: #2dd4bf;
+}
+
+.otp-demo-hint {
+    margin: -8px 0 16px;
+    color: #2dd4bf;
+    font-size: 12px;
+    text-align: center;
+}
+
 .login-heading h2 {
     margin: 0 0 10px;
     font-size: 32px;

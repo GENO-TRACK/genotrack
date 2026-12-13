@@ -63,8 +63,32 @@ import {
   assignAccessRole,
   listAccessRequests,
 } from "./api/authApi";
+import {
+  DEMO_OTP,
+  assignDemoRole,
+  createDemoAccount,
+  findDemoAccount,
+  findDemoAccountById,
+  listDemoAccessRequests,
+  verifyDemoRegistration,
+} from "./auth/demoAccounts";
+
+const DEMO_MODE =
+  import.meta.env.DEV && import.meta.env.VITE_DEMO_MODE === "true";
 
 async function authenticate({ nationalId, password }) {
+  if (DEMO_MODE) {
+    const account = findDemoAccount(nationalId, password);
+    if (!account) throw new Error("Use one of the local demo accounts.");
+    if (account.isEmailVerified === false) {
+      throw new Error("Verify this account with the local registration OTP first.");
+    }
+    if (account.role === "pending") {
+      throw new Error("This account is awaiting a role assignment from the demo admin.");
+    }
+    return { userId: account.id, email: account.email };
+  }
+
   const result = await loginUser({ nationalId, password });
   if (!result?.userId) {
     throw new Error("Sign-in did not return a verification session.");
@@ -73,6 +97,11 @@ async function authenticate({ nationalId, password }) {
 }
 
 async function register(data) {
+  if (DEMO_MODE) {
+    const account = createDemoAccount(data);
+    return { userId: account.id, email: account.email, status: account.status };
+  }
+
   const result = await registerUser(data);
   if (!result?.userId) {
     throw new Error("Sign-up did not return a verification session.");
@@ -82,6 +111,29 @@ async function register(data) {
 
 async function verifyOtp({ code, purpose, userId }) {
   if (!userId) throw new Error("Missing verification user.");
+
+  if (DEMO_MODE) {
+    if (purpose === "registration") {
+      return verifyDemoRegistration(userId, code);
+    }
+    if (code !== DEMO_OTP) throw new Error(`Use demo OTP ${DEMO_OTP}.`);
+
+    const account = findDemoAccountById(userId);
+    if (!account) throw new Error("This is not a valid local demo account.");
+
+    const accessToken = `demo-access-${account.id}`;
+    const user = {
+      id: account.id,
+      fullName: account.fullName,
+      email: account.email,
+      role: account.role,
+      hospitalRole: account.hospitalRole,
+    };
+
+    saveAccessToken(accessToken);
+    saveUser(user);
+    return { accessToken, user, target: ROLE_ROUTES[account.role] };
+  }
 
   if (purpose === "registration") {
     const result = await verifyRegistrationOtp({ userId, otp: code });
@@ -113,16 +165,27 @@ async function verifyOtp({ code, purpose, userId }) {
 }
 
 async function resendOtpCode({ userId, purpose }) {
+  if (DEMO_MODE) {
+    if (findDemoAccountById(userId)) return;
+    throw new Error(`Local ${purpose} verification was not found.`);
+  }
+
   return resendOtp({ userId, purpose });
 }
 
 async function getAccessRequests() {
+  if (DEMO_MODE) return listDemoAccessRequests();
+
   const accessToken = getAccessToken();
   if (!accessToken) throw new Error("Your session has expired. Sign in again.");
   return listAccessRequests(accessToken);
 }
 
 async function setAccessRole({ userId, role, hospitalRole }) {
+  if (DEMO_MODE) {
+    return assignDemoRole({ userId, role, hospitalRole });
+  }
+
   const accessToken = getAccessToken();
   if (!accessToken) throw new Error("Your session has expired. Sign in again.");
   return assignAccessRole({ userId, role, hospitalRole }, accessToken);

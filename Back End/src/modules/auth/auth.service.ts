@@ -97,7 +97,7 @@ export class AuthService {
 
     return {
       message:
-        'Account created successfully. Verification code sent to your email.',
+        'Account created successfully. Email verification is pending.',
       userId: user._id.toString(),
       status: user.status,
       isEmailVerified: user.isEmailVerified,
@@ -131,8 +131,7 @@ export class AuthService {
     }
 
     return {
-      message:
-        'Email verified successfully. Your account is now active.',
+      message: 'Email verified successfully. Account is now active.',
       userId,
       status: 'active',
       isEmailVerified: true,
@@ -372,7 +371,7 @@ export class AuthService {
     );
 
     return {
-      message: 'A new verification code has been sent to your email.',
+      message: 'OTP sent successfully.',
       userId,
       purpose,
       expiresInMinutes: 5,
